@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<!-- saved from url=(0178)https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html -->
+<html lang="en" class="h-full"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Timepieces</title>
+  <script src="./3.4.17"></script>
+  <script src="./lucide.min.js.download"></script>
+  <script src="./element_sdk.js.download"></script>
+  <link href="./css2" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        gold: { 50:'#fdf8ed', 100:'#f9ecd0', 200:'#f2d697', 300:'#e9bb5a', 400:'#e2a63a', 500:'#c8922e', 600:'#a07024', 700:'#7a5420', 800:'#654521', 900:'#553b20' },
+        onyx: { 50:'#f5f5f5', 100:'#e0e0e0', 200:'#b8b8b8', 300:'#8a8a8a', 400:'#5c5c5c', 500:'#3d3d3d', 600:'#2a2a2a', 700:'#1a1a1a', 800:'#111111', 900:'#0a0a0a' }
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; background: #0a0a0a; color: #f5f5f5; }
+.font-display { font-family: 'Playfair Display', serif; }
+.font-elegant { font-family: 'Cormorant Garamond', serif; }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:translateY(0) } }
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes shimmer { 0% { background-position:-200% center } 100% { background-position:200% center } }
+@keyframes pulse-gold { 0%,100% { box-shadow:0 0 20px rgba(226,166,58,0.1) } 50% { box-shadow:0 0 40px rgba(226,166,58,0.25) } }
+@keyframes slideDown { from { transform:translateY(-100%); opacity:0 } to { transform:translateY(0); opacity:1 } }
+@keyframes scaleIn { from { transform:scale(0.9); opacity:0 } to { transform:scale(1); opacity:1 } }
+
+.anim-fade-up { animation: fadeUp 0.8s ease both }
+.anim-fade-in { animation: fadeIn 0.6s ease both }
+.anim-scale-in { animation: scaleIn 0.5s ease both }
+.delay-1 { animation-delay: 0.15s }
+.delay-2 { animation-delay: 0.3s }
+.delay-3 { animation-delay: 0.45s }
+.delay-4 { animation-delay: 0.6s }
+.delay-5 { animation-delay: 0.75s }
+
+.gold-gradient { background: linear-gradient(135deg, #e9bb5a, #c8922e, #e2a63a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.gold-border { border-image: linear-gradient(135deg, #e9bb5a, #c8922e) 1; }
+.shimmer-text { background: linear-gradient(90deg, #e9bb5a 0%, #fff 50%, #e9bb5a 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s linear infinite; }
+.gold-line { height:1px; background: linear-gradient(90deg, transparent, #e2a63a, transparent); }
+
+.product-card { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(226,166,58,0.12); }
+.product-card:hover .product-overlay { opacity:1; }
+.product-card:hover .product-img { transform: scale(1.08); }
+.product-overlay { opacity:0; transition: opacity 0.4s ease; }
+.product-img { transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); }
+
+.nav-link { position:relative; }
+.nav-link::after { content:''; position:absolute; bottom:-2px; left:50%; width:0; height:1px; background:#e2a63a; transition: all 0.3s ease; transform:translateX(-50%); }
+.nav-link:hover::after { width:100%; }
+
+.btn-luxury { position:relative; overflow:hidden; transition: all 0.4s ease; }
+.btn-luxury::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent); transition:left 0.6s ease; }
+.btn-luxury:hover::before { left:100%; }
+
+.filter-btn { transition: all 0.3s ease; }
+.filter-btn.active, .filter-btn:hover { background: #e2a63a; color: #0a0a0a; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px }
+::-webkit-scrollbar-track { background:#111 }
+::-webkit-scrollbar-thumb { background:linear-gradient(#e9bb5a,#c8922e); border-radius:3px }
+
+.section-reveal { opacity:0; transform:translateY(40px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+.section-reveal.visible { opacity:1; transform:translateY(0); }
+
+/* Modal */
+.modal-backdrop { background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); }
+
+/* Watch SVGs */
+.watch-face { filter: drop-shadow(0 10px 30px rgba(226,166,58,0.15)); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="./data_sdk.js.download" type="text/javascript"></script>
+ <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.bottom-0{bottom:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-10{right:2.5rem}.top-0{top:0px}.top-20{top:5rem}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-3{top:0.75rem}.z-10{z-index:10}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.col-span-2{grid-column:span 2 / span 2}.mx-8{margin-left:2rem;margin-right:2rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-square{aspect-ratio:1 / 1}.h-full{height:100%}.h-12{height:3rem}.h-16{height:4rem}.h-32{height:8rem}.h-4{height:1rem}.h-48{height:12rem}.h-72{height:18rem}.h-9{height:2.25rem}.max-h-\[90\%\]{max-height:90%}.min-h-\[600px\]{min-height:600px}.w-12{width:3rem}.w-24{width:6rem}.w-4{width:1rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-2{gap:0.5rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-l-lg{border-top-left-radius:0.5rem;border-bottom-left-radius:0.5rem}.rounded-r-lg{border-top-right-radius:0.5rem;border-bottom-right-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-gold-400{--tw-border-opacity:1;border-color:rgb(226 166 58 / var(--tw-border-opacity, 1))}.border-gold-400\/30{border-color:rgb(226 166 58 / 0.3)}.border-onyx-600{--tw-border-opacity:1;border-color:rgb(42 42 42 / var(--tw-border-opacity, 1))}.border-onyx-700{--tw-border-opacity:1;border-color:rgb(26 26 26 / var(--tw-border-opacity, 1))}.border-onyx-800{--tw-border-opacity:1;border-color:rgb(17 17 17 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.bg-gold-400{--tw-bg-opacity:1;background-color:rgb(226 166 58 / var(--tw-bg-opacity, 1))}.bg-onyx-800{--tw-bg-opacity:1;background-color:rgb(17 17 17 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-onyx-900{--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-black\/90{--tw-gradient-to:rgb(0 0 0 / 0.9) var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-16{padding-top:4rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-gold-400{--tw-text-opacity:1;color:rgb(226 166 58 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-onyx-200{--tw-text-opacity:1;color:rgb(184 184 184 / var(--tw-text-opacity, 1))}.text-onyx-300{--tw-text-opacity:1;color:rgb(138 138 138 / var(--tw-text-opacity, 1))}.text-onyx-400{--tw-text-opacity:1;color:rgb(92 92 92 / var(--tw-text-opacity, 1))}.text-onyx-500{--tw-text-opacity:1;color:rgb(61 61 61 / var(--tw-text-opacity, 1))}.text-onyx-900{--tw-text-opacity:1;color:rgb(10 10 10 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.placeholder-onyx-400::placeholder{--tw-placeholder-opacity:1;color:rgb(92 92 92 / var(--tw-placeholder-opacity, 1))}.placeholder-onyx-500::placeholder{--tw-placeholder-opacity:1;color:rgb(61 61 61 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-20{opacity:0.2}.opacity-30{opacity:0.3}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.hover\:border-gold-400:hover{--tw-border-opacity:1;border-color:rgb(226 166 58 / var(--tw-border-opacity, 1))}.hover\:bg-gold-300:hover{--tw-bg-opacity:1;background-color:rgb(233 187 90 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-400:hover{--tw-bg-opacity:1;background-color:rgb(226 166 58 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-400\/20:hover{background-color:rgb(226 166 58 / 0.2)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:text-gold-300:hover{--tw-text-opacity:1;color:rgb(233 187 90 / var(--tw-text-opacity, 1))}.hover\:text-gold-400:hover{--tw-text-opacity:1;color:rgb(226 166 58 / var(--tw-text-opacity, 1))}.hover\:text-onyx-900:hover{--tw-text-opacity:1;color:rgb(10 10 10 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-gold-400:focus{--tw-border-opacity:1;border-color:rgb(226 166 58 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:opacity-100{opacity:1}.group:hover .group-hover\:opacity-50{opacity:0.5}@media (min-width: 640px){.sm\:w-96{width:24rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width: 1024px){.lg\:col-span-1{grid-column:span 1 / span 1}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-20{height:5rem}.lg\:h-\[500px\]{height:500px}.lg\:w-\[500px\]{width:500px}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:gap-6{gap:1.5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-28{padding-top:7rem;padding-bottom:7rem}.lg\:text-2xl{font-size:1.5rem;line-height:2rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-7xl{font-size:4.5rem;line-height:1}}</style></head>
+ <body class="h-full" style="background: rgb(10, 10, 10); color: rgb(245, 245, 245);">
+  <div id="app-root" class="h-full overflow-auto w-full"><!-- Navigation -->
+   <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background:rgba(10,10,10,0.85); backdrop-filter:blur(20px)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 lg:h-20"><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="font-display text-xl lg:text-2xl font-bold tracking-widest" id="nav-brand" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;"> <span class="gold-gradient">LUXE</span> <span class="text-white">TIMEPIECES</span> </a>
+      <div class="hidden lg:flex items-center gap-8"><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#home" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">Home</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#collections" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">Collections</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#men" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">Men</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#women" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">Women</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#about" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">About</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#contact" class="nav-link text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 transition-colors" data-nav="">Contact</a>
+      </div>
+      <div class="flex items-center gap-4"><button onclick="toggleSearch()" class="text-onyx-200 hover:text-gold-300 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" style="width:20px;height:20px" class="lucide lucide-search"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button> <button onclick="toggleWishlist()" class="text-onyx-200 hover:text-gold-300 transition-colors relative"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:20px;height:20px" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg> <span id="wishlist-count" class="absolute -top-1 -right-1 w-4 h-4 bg-gold-400 text-onyx-900 text-xs rounded-full flex items-center justify-center font-bold hidden" style="background-color: rgb(226, 166, 58);">0</span> </button> <button onclick="toggleCart()" class="text-onyx-200 hover:text-gold-300 transition-colors relative"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" style="width:20px;height:20px" class="lucide lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg> <span id="cart-count" class="absolute -top-1 -right-1 w-4 h-4 bg-gold-400 text-onyx-900 text-xs rounded-full flex items-center justify-center font-bold hidden" style="background-color: rgb(226, 166, 58);">0</span> </button> <button class="lg:hidden text-onyx-200 hover:text-gold-300" onclick="toggleMobileMenu()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" style="width:24px;height:24px" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden border-t border-onyx-700 hidden">
+     <div class="px-4 py-4 space-y-3"><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#home" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">Home</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#collections" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">Collections</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#men" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">Men</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#women" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">Women</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#about" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">About</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#contact" class="block text-sm tracking-widest uppercase text-onyx-200 hover:text-gold-300 py-2" onclick="toggleMobileMenu()" data-nav="">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Search Overlay -->
+   <div id="search-overlay" class="fixed inset-0 z-[60] modal-backdrop hidden items-center justify-center p-4" style="display:none">
+    <div class="w-full max-w-2xl anim-scale-in">
+     <div class="flex items-center gap-4 border-b-2 border-gold-400 pb-4" style="border-color: rgb(226, 166, 58);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" style="width: 28px; height: 28px; color: rgb(226, 166, 58);" class="lucide lucide-search text-gold-400"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg> <input id="search-input" type="text" placeholder="Search watches, collections..." class="bg-transparent text-2xl font-elegant text-white w-full outline-none placeholder-onyx-400"> <button onclick="toggleSearch()" class="text-onyx-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" style="width:24px;height:24px" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+     </div>
+     <div id="search-results" class="mt-6 space-y-3"></div>
+    </div>
+   </div><!-- Hero Section -->
+   <section id="home" class="relative h-full min-h-[600px] flex items-center" style="background: radial-gradient(ellipse at 30% 50%, #1a1510 0%, #0a0a0a 70%)">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-20 right-10 w-72 h-72 lg:w-[500px] lg:h-[500px] opacity-20" style="background:radial-gradient(circle,#e2a63a,transparent 70%)"></div>
+     <div class="absolute bottom-0 left-0 right-0 h-32" style="background:linear-gradient(transparent,#0a0a0a)"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+       <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-4 anim-fade-up font-medium" style="color: rgb(226, 166, 58);">Swiss Craftsmanship Since 1892</p>
+       <h1 id="hero-tagline" class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight anim-fade-up delay-1" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;"><span class="shimmer-text">Timeless</span><br><span class="text-white">Elegance</span></h1>
+       <p id="hero-subtitle" class="font-elegant text-xl lg:text-2xl text-onyx-300 mt-6 anim-fade-up delay-2 leading-relaxed">Where Precision Meets Artistry</p>
+       <div class="flex flex-wrap gap-4 mt-10 anim-fade-up delay-3"><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#collections" class="btn-luxury bg-gold-400 text-onyx-900 px-8 py-3.5 text-sm tracking-widest uppercase font-semibold hover:bg-gold-300 inline-block" style="background-color: rgb(226, 166, 58);">Explore Collection</a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#about" class="btn-luxury border border-gold-400 text-gold-400 px-8 py-3.5 text-sm tracking-widest uppercase font-semibold hover:bg-gold-400 hover:text-onyx-900 inline-block" style="color: rgb(226, 166, 58); border-color: rgb(226, 166, 58);">Our Story</a>
+       </div>
+      </div>
+      <div class="hidden lg:flex justify-center anim-fade-up delay-4"><!-- Premium Watch SVG -->
+       <svg class="watch-face" width="380" height="380" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation:pulse-gold 3s ease-in-out infinite"><defs>
+         <lineargradient id="caseGrad" x1="0" y1="0" x2="380" y2="380">
+          <stop offset="0%" stop-color="#e9bb5a"></stop>
+          <stop offset="50%" stop-color="#c8922e"></stop>
+          <stop offset="100%" stop-color="#e2a63a"></stop>
+         </lineargradient>
+         <radialgradient id="dialGrad" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#1a1a1a"></stop>
+          <stop offset="100%" stop-color="#0a0a0a"></stop>
+         </radialgradient>
+         <lineargradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f2d697"></stop>
+          <stop offset="100%" stop-color="#a07024"></stop>
+         </lineargradient>
+        </defs> <!-- Band top --> <rect x="145" y="10" width="90" height="80" rx="8" fill="#1a1510" stroke="url(#caseGrad)" stroke-width="1.5"></rect> <line x1="160" y1="25" x2="160" y2="80" stroke="#2a2218" stroke-width="0.5"></line> <line x1="190" y1="25" x2="190" y2="80" stroke="#2a2218" stroke-width="0.5"></line> <line x1="220" y1="25" x2="220" y2="80" stroke="#2a2218" stroke-width="0.5"></line> <!-- Band bottom --> <rect x="145" y="290" width="90" height="80" rx="8" fill="#1a1510" stroke="url(#caseGrad)" stroke-width="1.5"></rect> <line x1="160" y1="300" x2="160" y2="360" stroke="#2a2218" stroke-width="0.5"></line> <line x1="190" y1="300" x2="190" y2="360" stroke="#2a2218" stroke-width="0.5"></line> <line x1="220" y1="300" x2="220" y2="360" stroke="#2a2218" stroke-width="0.5"></line> <!-- Crown --> <rect x="325" y="175" width="22" height="30" rx="4" fill="url(#crownGrad)" stroke="#e9bb5a" stroke-width="1"></rect> <line x1="332" y1="180" x2="332" y2="200" stroke="#7a5420" stroke-width="0.5"></line> <line x1="340" y1="180" x2="340" y2="200" stroke="#7a5420" stroke-width="0.5"></line> <!-- Outer case --> <circle cx="190" cy="190" r="145" fill="url(#caseGrad)" opacity="0.15"></circle> <circle cx="190" cy="190" r="140" stroke="url(#caseGrad)" stroke-width="3" fill="none"></circle> <circle cx="190" cy="190" r="135" stroke="#e9bb5a" stroke-width="1" fill="url(#dialGrad)"></circle> <!-- Hour markers --> <g stroke="#e9bb5a" stroke-width="2.5" stroke-linecap="round">
+         <line x1="190" y1="65" x2="190" y2="85"></line>
+         <line x1="190" y1="295" x2="190" y2="315"></line>
+         <line x1="65" y1="190" x2="85" y2="190"></line>
+         <line x1="295" y1="190" x2="315" y2="190"></line>
+        </g> <g stroke="#e9bb5a" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+         <line x1="253" y1="80" x2="244" y2="96"></line>
+         <line x1="300" y1="127" x2="284" y2="136"></line>
+         <line x1="300" y1="253" x2="284" y2="244"></line>
+         <line x1="253" y1="300" x2="244" y2="284"></line>
+         <line x1="127" y1="300" x2="136" y2="284"></line>
+         <line x1="80" y1="253" x2="96" y2="244"></line>
+         <line x1="80" y1="127" x2="96" y2="136"></line>
+         <line x1="127" y1="80" x2="136" y2="96"></line>
+        </g> <!-- Sub-dials --> <circle cx="190" cy="140" r="25" stroke="#e9bb5a" stroke-width="0.5" fill="none" opacity="0.4"></circle> <circle cx="140" cy="210" r="20" stroke="#e9bb5a" stroke-width="0.5" fill="none" opacity="0.4"></circle> <circle cx="240" cy="210" r="20" stroke="#e9bb5a" stroke-width="0.5" fill="none" opacity="0.4"></circle> <!-- Date window --> <rect x="228" y="183" width="28" height="14" rx="2" fill="#111" stroke="#e9bb5a" stroke-width="0.5"></rect> <text x="242" y="194" text-anchor="middle" fill="#e9bb5a" font-family="Montserrat" font-size="9" font-weight="600">
+         28
+        </text> <!-- Hands --> <line x1="190" y1="190" x2="190" y2="90" stroke="#e9bb5a" stroke-width="3" stroke-linecap="round"></line> <line x1="190" y1="190" x2="260" y2="160" stroke="#e9bb5a" stroke-width="2" stroke-linecap="round"></line> <line x1="190" y1="190" x2="170" y2="100" stroke="#e2a63a" stroke-width="0.8" stroke-linecap="round"></line> <!-- Center dot --> <circle cx="190" cy="190" r="5" fill="#e9bb5a"></circle> <circle cx="190" cy="190" r="2.5" fill="#0a0a0a"></circle> <!-- Brand text --> <text x="190" y="160" text-anchor="middle" fill="#e9bb5a" font-family="Playfair Display" font-size="10" font-weight="600" letter-spacing="3">
+         LUXE
+        </text> <text x="190" y="250" text-anchor="middle" fill="#e9bb5a" font-family="Montserrat" font-size="6" letter-spacing="2" opacity="0.6">
+         AUTOMATIC
+        </text>
+       </svg>
+      </div>
+     </div>
+    </div>
+   </section><!-- Marquee Bar -->
+   <div class="bg-gold-400 py-2 overflow-hidden" style="background-color: rgb(226, 166, 58);">
+    <div class="flex animate-marquee whitespace-nowrap" style="animation: marquee 20s linear infinite"><span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Free Shipping Worldwide</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ 2-Year International Warranty</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Certified Swiss Movement</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Complimentary Gift Packaging</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Free Shipping Worldwide</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ 2-Year International Warranty</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Certified Swiss Movement</span> <span class="mx-8 text-onyx-900 text-xs tracking-[0.3em] uppercase font-semibold">✦ Complimentary Gift Packaging</span>
+    </div>
+    <style>@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}</style>
+   </div><!-- Collections Section -->
+   <section id="collections" class="py-20 lg:py-28 section-reveal visible" style="background:linear-gradient(180deg,#0a0a0a,#0f0d0a,#0a0a0a)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-3" style="color: rgb(226, 166, 58);">Curated For You</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Our Collections</h2>
+      <div class="gold-line w-24 mx-auto mt-6"></div>
+     </div>
+     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6"><!-- Collection Cards -->
+      <div class="group relative overflow-hidden cursor-pointer aspect-[3/4] bg-onyx-800 rounded-lg" onclick="filterProducts(&#39;men&#39;)" style="background-color: rgb(26, 26, 26);">
+       <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90"></div>
+       <div class="absolute inset-0 flex items-center justify-center">
+        <svg width="120" height="160" viewBox="0 0 120 160" class="opacity-30 group-hover:opacity-50 transition-opacity duration-500"><rect x="35" y="5" width="50" height="30" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect> <rect x="35" y="125" width="50" height="30" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect> <circle cx="60" cy="80" r="45" stroke="#e9bb5a" stroke-width="1.5" fill="#111"></circle> <circle cx="60" cy="80" r="40" stroke="#e9bb5a" stroke-width="0.5" fill="none"></circle> <line x1="60" y1="80" x2="60" y2="50" stroke="#e9bb5a" stroke-width="2"></line><line x1="60" y1="80" x2="85" y2="70" stroke="#e9bb5a" stroke-width="1.5"></line> <circle cx="60" cy="80" r="3" fill="#e9bb5a"></circle>
+        </svg>
+       </div>
+       <div class="absolute bottom-0 left-0 right-0 p-5 transform group-hover:translate-y-0 transition-transform">
+        <h3 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Men</h3>
+        <p class="text-onyx-300 text-xs tracking-wider mt-1">48 Timepieces</p>
+        <div class="flex items-center gap-1 mt-3 text-gold-400 text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity" style="color: rgb(226, 166, 58);"><span>Explore</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" style="width:14px;height:14px" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </div>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden cursor-pointer aspect-[3/4] bg-onyx-800 rounded-lg" onclick="filterProducts(&#39;women&#39;)" style="background-color: rgb(26, 26, 26);">
+       <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90"></div>
+       <div class="absolute inset-0 flex items-center justify-center">
+        <svg width="100" height="140" viewBox="0 0 100 140" class="opacity-30 group-hover:opacity-50 transition-opacity duration-500"><rect x="30" y="5" width="40" height="25" rx="6" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect> <rect x="30" y="110" width="40" height="25" rx="6" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect> <ellipse cx="50" cy="70" rx="35" ry="40" stroke="#e9bb5a" stroke-width="1.5" fill="#111"></ellipse> <ellipse cx="50" cy="70" rx="30" ry="35" stroke="#e9bb5a" stroke-width="0.5" fill="none"></ellipse> <line x1="50" y1="70" x2="50" y2="45" stroke="#e9bb5a" stroke-width="1.5"></line><line x1="50" y1="70" x2="68" y2="62" stroke="#e9bb5a" stroke-width="1"></line> <circle cx="50" cy="70" r="2.5" fill="#e9bb5a"></circle>
+        </svg>
+       </div>
+       <div class="absolute bottom-0 left-0 right-0 p-5">
+        <h3 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Women</h3>
+        <p class="text-onyx-300 text-xs tracking-wider mt-1">36 Timepieces</p>
+        <div class="flex items-center gap-1 mt-3 text-gold-400 text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity" style="color: rgb(226, 166, 58);">
+         <span>Explore</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" style="width:14px;height:14px" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </div>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden cursor-pointer aspect-[3/4] bg-onyx-800 rounded-lg" onclick="filterProducts(&#39;smart&#39;)" style="background-color: rgb(26, 26, 26);">
+       <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90"></div>
+       <div class="absolute inset-0 flex items-center justify-center">
+        <svg width="100" height="150" viewBox="0 0 100 150" class="opacity-30 group-hover:opacity-50 transition-opacity duration-500"><rect x="20" y="10" width="60" height="130" rx="15" fill="#111" stroke="#e9bb5a" stroke-width="1.5"></rect> <rect x="25" y="25" width="50" height="90" rx="5" fill="#0a0a0a" stroke="#e9bb5a" stroke-width="0.5"></rect> <text x="50" y="55" text-anchor="middle" fill="#e9bb5a" font-size="8" font-family="Montserrat">
+          10:45
+         </text> <text x="50" y="70" text-anchor="middle" fill="#e9bb5a" font-size="5" font-family="Montserrat" opacity="0.6">
+          ♥ 72 BPM
+         </text> <circle cx="50" cy="90" r="8" stroke="#e9bb5a" stroke-width="0.5" fill="none"></circle><circle cx="50" cy="90" r="6" stroke="#e9bb5a" stroke-width="0.3" fill="none"></circle>
+        </svg>
+       </div>
+       <div class="absolute bottom-0 left-0 right-0 p-5">
+        <h3 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Smart</h3>
+        <p class="text-onyx-300 text-xs tracking-wider mt-1">24 Timepieces</p>
+        <div class="flex items-center gap-1 mt-3 text-gold-400 text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity" style="color: rgb(226, 166, 58);">
+         <span>Explore</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" style="width:14px;height:14px" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </div>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden cursor-pointer aspect-[3/4] bg-onyx-800 rounded-lg" onclick="filterProducts(&#39;premium&#39;)" style="background-color: rgb(26, 26, 26);">
+       <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/90"></div>
+       <div class="absolute inset-0 flex items-center justify-center">
+        <svg width="120" height="150" viewBox="0 0 120 150" class="opacity-30 group-hover:opacity-50 transition-opacity duration-500"><rect x="35" y="5" width="50" height="28" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="1"></rect> <rect x="35" y="117" width="50" height="28" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="1"></rect> <circle cx="60" cy="75" r="43" stroke="#e9bb5a" stroke-width="2" fill="#111"></circle> <circle cx="60" cy="75" r="38" stroke="#e9bb5a" stroke-width="0.5" fill="none"></circle> <circle cx="60" cy="55" r="10" stroke="#e9bb5a" stroke-width="0.4" fill="none"></circle> <circle cx="45" cy="85" r="8" stroke="#e9bb5a" stroke-width="0.4" fill="none"></circle> <circle cx="75" cy="85" r="8" stroke="#e9bb5a" stroke-width="0.4" fill="none"></circle> <line x1="60" y1="75" x2="60" y2="42" stroke="#e9bb5a" stroke-width="2"></line><line x1="60" y1="75" x2="88" y2="65" stroke="#e9bb5a" stroke-width="1.5"></line> <circle cx="60" cy="75" r="3" fill="#e9bb5a"></circle> <text x="60" y="110" text-anchor="middle" fill="#e9bb5a" font-size="5" letter-spacing="2" font-family="Montserrat">
+          CHRONOGRAPH
+         </text>
+        </svg>
+       </div>
+       <div class="absolute bottom-0 left-0 right-0 p-5">
+        <h3 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Premium</h3>
+        <p class="text-onyx-300 text-xs tracking-wider mt-1">12 Timepieces</p>
+        <div class="flex items-center gap-1 mt-3 text-gold-400 text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity" style="color: rgb(226, 166, 58);">
+         <span>Explore</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" style="width:14px;height:14px" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="men" class="py-20 lg:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-3" style="color: rgb(226, 166, 58);">New Arrivals &amp; Bestsellers</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Featured Timepieces</h2>
+      <div class="gold-line w-24 mx-auto mt-6"></div>
+     </div><!-- Filters -->
+     <div class="flex flex-wrap justify-center gap-3 mb-12"><button class="filter-btn px-5 py-2 border border-onyx-600 rounded-full text-xs tracking-widest uppercase text-onyx-300 active" onclick="filterProducts(&#39;all&#39;)">All</button> <button class="filter-btn px-5 py-2 border border-onyx-600 rounded-full text-xs tracking-widest uppercase text-onyx-300" onclick="filterProducts(&#39;men&#39;)">Men</button> <button class="filter-btn px-5 py-2 border border-onyx-600 rounded-full text-xs tracking-widest uppercase text-onyx-300" onclick="filterProducts(&#39;women&#39;)">Women</button> <button class="filter-btn px-5 py-2 border border-onyx-600 rounded-full text-xs tracking-widest uppercase text-onyx-300" onclick="filterProducts(&#39;smart&#39;)">Smart</button> <button class="filter-btn px-5 py-2 border border-onyx-600 rounded-full text-xs tracking-widest uppercase text-onyx-300" onclick="filterProducts(&#39;premium&#39;)">Premium</button>
+     </div><!-- Product Grid -->
+     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#e9bb5a" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#e9bb5a" stroke-width="1.5" fill="#111"></circle><circle cx="90" cy="90" r="61.2" stroke="#e9bb5a" stroke-width="0.5" fill="none"></circle><g stroke="#e9bb5a" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#e9bb5a" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#e9bb5a" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#e9bb5a"></circle><circle cx="90" cy="90" r="1.5" fill="#111"></circle><text x="90" y="124.2" text-anchor="middle" fill="#e9bb5a" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-gold-400 text-onyx-900 text-xs px-3 py-1 rounded-full tracking-wider font-semibold" style="background-color: rgb(226, 166, 58);">Bestseller</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(1)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(1)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(1)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(1)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Metal • Black</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Sovereign Chronograph</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.8</span><span class="text-onyx-500 text-xs">(124)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹48,500</span>
+          <span class="text-onyx-500 text-sm line-through">₹56,000</span>
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.1s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#e8a0a0" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#e8a0a0" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#e8a0a0" stroke-width="1.5" fill="#2a1a15"></circle><circle cx="90" cy="90" r="61.2" stroke="#e8a0a0" stroke-width="0.5" fill="none"></circle><g stroke="#e8a0a0" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#e8a0a0" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#e8a0a0" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#e8a0a0"></circle><circle cx="90" cy="90" r="1.5" fill="#2a1a15"></circle><text x="90" y="124.2" text-anchor="middle" fill="#e8a0a0" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-emerald-500 text-white text-xs px-3 py-1 rounded-full tracking-wider font-semibold">New</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(2)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(2)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(2)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(2)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Leather • Rose Gold</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Celestial Rose</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.9</span><span class="text-onyx-500 text-xs">(87)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹32,000</span>
+          
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.2s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="57.6" y="32.4" width="64.8" height="115.2" rx="14.4" fill="#0a1520" stroke="#00d4ff" stroke-width="1.5"></rect><rect x="64.8" y="50.4" width="50.400000000000006" height="68.4" rx="5.3999999999999995" fill="#0a0a0a" stroke="#00d4ff" stroke-width="0.5"></rect><text x="90" y="86.4" text-anchor="middle" fill="#00d4ff" font-size="12.600000000000001" font-family="Montserrat" font-weight="600">10:45</text><text x="90" y="104.4" text-anchor="middle" fill="#00d4ff" font-size="6.300000000000001" font-family="Montserrat" opacity="0.6">♥ 72 BPM</text><circle cx="90" cy="118.8" r="7.2" stroke="#00d4ff" stroke-width="0.5" fill="none"></circle></svg></div>
+        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full tracking-wider font-semibold">Sale</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(3)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(3)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(3)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(3)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Smartwatch</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Apex Smartwatch Pro</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.6</span><span class="text-onyx-500 text-xs">(203)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹28,500</span>
+          <span class="text-onyx-500 text-sm line-through">₹35,000</span>
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.3s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#c0c0c0" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#c0c0c0" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#c0c0c0" stroke-width="1.5" fill="#151515"></circle><circle cx="90" cy="90" r="61.2" stroke="#c0c0c0" stroke-width="0.5" fill="none"></circle><g stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#c0c0c0" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#c0c0c0"></circle><circle cx="90" cy="90" r="1.5" fill="#151515"></circle><text x="90" y="124.2" text-anchor="middle" fill="#c0c0c0" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-purple-500 text-white text-xs px-3 py-1 rounded-full tracking-wider font-semibold">Limited</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(4)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(4)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(4)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(4)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Metal • Skeleton</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Regalia Tourbillon</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">5</span><span class="text-onyx-500 text-xs">(42)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹185,000</span>
+          
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.4s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#4a90d9" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#4a90d9" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#4a90d9" stroke-width="1.5" fill="#0a1525"></circle><circle cx="90" cy="90" r="61.2" stroke="#4a90d9" stroke-width="0.5" fill="none"></circle><g stroke="#4a90d9" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#4a90d9" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#4a90d9" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#4a90d9"></circle><circle cx="90" cy="90" r="1.5" fill="#0a1525"></circle><text x="90" y="124.2" text-anchor="middle" fill="#4a90d9" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-emerald-500 text-white text-xs px-3 py-1 rounded-full tracking-wider font-semibold">New</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(5)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(5)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(5)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(5)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Leather • Blue</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Heritage Automatic</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.7</span><span class="text-onyx-500 text-xs">(96)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹62,000</span>
+          
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.5s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#333" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#333" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#333" stroke-width="1.5" fill="#1a1a1a"></circle><circle cx="90" cy="90" r="61.2" stroke="#333" stroke-width="0.5" fill="none"></circle><g stroke="#333" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#333" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#333" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#333"></circle><circle cx="90" cy="90" r="1.5" fill="#1a1a1a"></circle><text x="90" y="124.2" text-anchor="middle" fill="#333" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full tracking-wider font-semibold">Sale</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(6)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(6)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(6)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(6)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Metal • White</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Luna Diamond</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.8</span><span class="text-onyx-500 text-xs">(158)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹45,000</span>
+          <span class="text-onyx-500 text-sm line-through">₹52,000</span>
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.6s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="57.6" y="32.4" width="64.8" height="115.2" rx="14.4" fill="#0a1520" stroke="#00d4ff" stroke-width="1.5"></rect><rect x="64.8" y="50.4" width="50.400000000000006" height="68.4" rx="5.3999999999999995" fill="#0a0a0a" stroke="#00d4ff" stroke-width="0.5"></rect><text x="90" y="86.4" text-anchor="middle" fill="#00d4ff" font-size="12.600000000000001" font-family="Montserrat" font-weight="600">10:45</text><text x="90" y="104.4" text-anchor="middle" fill="#00d4ff" font-size="6.300000000000001" font-family="Montserrat" opacity="0.6">♥ 72 BPM</text><circle cx="90" cy="118.8" r="7.2" stroke="#00d4ff" stroke-width="0.5" fill="none"></circle></svg></div>
+        
+        <button onclick="event.stopPropagation();toggleWishlistItem(7)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(7)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(7)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(7)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Smartwatch</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Titan Edge Ultra</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">4.5</span><span class="text-onyx-500 text-xs">(312)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹22,000</span>
+          
+        </div>
+      </div></div><div class="product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up" style="animation-delay: 0.7s; background-color: rgb(26, 26, 26);">
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img"><svg width="180" height="180" viewBox="0 0 180 180"><rect x="68.4" y="5.3999999999999995" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#f2d697" stroke-width="0.8"></rect><rect x="68.4" y="144" width="43.199999999999996" height="30.6" rx="4" fill="#1a1510" stroke="#f2d697" stroke-width="0.8"></rect><circle cx="90" cy="90" r="68.4" stroke="#f2d697" stroke-width="1.5" fill="#1a1510"></circle><circle cx="90" cy="90" r="61.2" stroke="#f2d697" stroke-width="0.5" fill="none"></circle><g stroke="#f2d697" stroke-width="1.5" stroke-linecap="round"><line x1="90" y1="33.8" x2="90" y2="43.8"></line><line x1="90" y1="146.2" x2="90" y2="136.2"></line><line x1="33.8" y1="90" x2="43.8" y2="90"></line><line x1="146.2" y1="90" x2="136.2" y2="90"></line></g><line x1="90" y1="90" x2="90" y2="48.96" stroke="#f2d697" stroke-width="2" stroke-linecap="round"></line><line x1="90" y1="90" x2="120.78" y2="76.32" stroke="#f2d697" stroke-width="1.5" stroke-linecap="round"></line><circle cx="90" cy="90" r="3" fill="#f2d697"></circle><circle cx="90" cy="90" r="1.5" fill="#1a1510"></circle><text x="90" y="124.2" text-anchor="middle" fill="#f2d697" font-size="6.300000000000001" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg></div>
+        <span class="absolute top-3 left-3 bg-onyx-900 text-gold-400 border border-gold-400 text-xs px-3 py-1 rounded-full tracking-wider font-semibold" style="color: rgb(226, 166, 58); border-color: rgb(226, 166, 58);">Exclusive</span>
+        <button onclick="event.stopPropagation();toggleWishlistItem(8)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" style="width:16px;height:16px;color:#999" class="lucide lucide-heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(8)" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(8)" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(8)">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">Leather • Gold</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Grand Complication</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ★★★★★<span class="text-gold-400 text-xs" style="color: rgb(226, 166, 58);">5</span><span class="text-onyx-500 text-xs">(18)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹295,000</span>
+          
+        </div>
+      </div></div></div>
+    </div>
+   </section><!-- Special Offer Banner -->
+   <section id="women" class="py-20 section-reveal" style="background:linear-gradient(135deg,#1a1510 0%,#0a0a0a 50%,#0f0a05 100%)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+       <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-4" style="color: rgb(226, 166, 58);">Limited Time Offer</p>
+       <h2 class="font-display text-4xl lg:text-5xl font-bold text-white leading-tight" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Exclusive<br><span class="gold-gradient">20% Off</span></h2>
+       <p class="font-elegant text-lg text-onyx-300 mt-6 leading-relaxed">On our Heritage Collection. Timeless designs forged from sapphire crystal and 316L surgical steel. Each piece tells a story of uncompromising quality.</p>
+       <div class="flex gap-8 mt-8">
+        <div id="countdown-days" class="text-center">
+         <span class="font-display text-3xl font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">07</span>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Days</p>
+        </div>
+        <div id="countdown-hrs" class="text-center">
+         <span class="font-display text-3xl font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">03</span>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Hours</p>
+        </div>
+        <div id="countdown-mins" class="text-center">
+         <span class="font-display text-3xl font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">50</span>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Mins</p>
+        </div>
+        <div id="countdown-secs" class="text-center">
+         <span class="font-display text-3xl font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">09</span>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Secs</p>
+        </div>
+       </div><button class="btn-luxury bg-gold-400 text-onyx-900 px-8 py-3.5 text-sm tracking-widest uppercase font-semibold hover:bg-gold-300 mt-10" onclick="showToast(&#39;Offer code HERITAGE20 copied!&#39;)" style="background-color: rgb(226, 166, 58);">Claim Offer</button>
+      </div>
+      <div class="flex justify-center">
+       <svg width="300" height="300" viewBox="0 0 300 300" class="watch-face" style="animation:pulse-gold 4s ease-in-out infinite"><circle cx="150" cy="150" r="130" fill="none" stroke="#e9bb5a" stroke-width="0.5" opacity="0.3"></circle> <circle cx="150" cy="150" r="120" fill="none" stroke="#e9bb5a" stroke-width="2"></circle> <circle cx="150" cy="150" r="115" fill="#0f0d0a"></circle> <g stroke="#e9bb5a" stroke-width="2" stroke-linecap="round">
+         <line x1="150" y1="40" x2="150" y2="55"></line>
+         <line x1="150" y1="245" x2="150" y2="260"></line>
+         <line x1="40" y1="150" x2="55" y2="150"></line>
+         <line x1="245" y1="150" x2="260" y2="150"></line>
+        </g> <g stroke="#e9bb5a" stroke-width="1" stroke-linecap="round" opacity="0.5">
+         <line x1="207" y1="57" x2="199" y2="70"></line>
+         <line x1="243" y1="93" x2="230" y2="100"></line>
+         <line x1="243" y1="207" x2="230" y2="200"></line>
+         <line x1="207" y1="243" x2="199" y2="230"></line>
+         <line x1="93" y1="243" x2="100" y2="230"></line>
+         <line x1="57" y1="207" x2="70" y2="200"></line>
+         <line x1="57" y1="93" x2="70" y2="100"></line>
+         <line x1="93" y1="57" x2="100" y2="70"></line>
+        </g> <line x1="150" y1="150" x2="150" y2="65" stroke="#f2d697" stroke-width="3" stroke-linecap="round"></line><line x1="150" y1="150" x2="215" y2="130" stroke="#f2d697" stroke-width="2" stroke-linecap="round"></line> <circle cx="150" cy="150" r="4" fill="#e9bb5a"></circle><circle cx="150" cy="150" r="2" fill="#0a0a0a"></circle> <text x="150" y="125" text-anchor="middle" fill="#e9bb5a" font-family="Playfair Display" font-size="11" font-weight="600" letter-spacing="4">
+         LUXE
+        </text> <text x="150" y="195" text-anchor="middle" fill="#e9bb5a" font-family="Montserrat" font-size="6" letter-spacing="3" opacity="0.5">
+         HERITAGE
+        </text>
+       </svg>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 lg:py-28 section-reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+       <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-4" style="color: rgb(226, 166, 58);">Our Legacy</p>
+       <h2 id="about-heading" class="font-display text-4xl lg:text-5xl font-bold text-white leading-tight" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">The Art of Watchmaking</h2>
+       <div class="gold-line w-24 mt-6 mb-8"></div>
+       <p class="font-elegant text-lg text-onyx-300 leading-relaxed mb-6">For over a century, Luxe Timepieces has been at the forefront of horological excellence. Each timepiece is a testament to our relentless pursuit of perfection — hand-assembled by master craftsmen in our Swiss ateliers.</p>
+       <p class="font-elegant text-lg text-onyx-300 leading-relaxed mb-8">From the precision of our in-house movements to the artistry of our hand-polished cases, every detail reflects our commitment to creating watches that transcend time itself.</p>
+       <div class="grid grid-cols-3 gap-6">
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold gold-gradient" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">130+</p>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Years of Heritage</p>
+        </div>
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold gold-gradient" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">500+</p>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Master Artisans</p>
+        </div>
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold gold-gradient" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">50M+</p>
+         <p class="text-onyx-400 text-xs tracking-wider mt-1">Happy Owners</p>
+        </div>
+       </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="bg-onyx-800 rounded-lg p-6 flex flex-col items-center justify-center text-center aspect-square" style="background-color: rgb(26, 26, 26);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gem" class="lucide lucide-gem text-gold-400 mb-3" style="width: 36px; height: 36px; color: rgb(226, 166, 58);"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg>
+        <h3 class="font-display text-lg font-bold text-white mb-1" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Sapphire Crystal</h3>
+        <p class="text-onyx-400 text-xs">Scratch-resistant clarity</p>
+       </div>
+       <div class="bg-onyx-800 rounded-lg p-6 flex flex-col items-center justify-center text-center aspect-square" style="background-color: rgb(26, 26, 26);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check text-gold-400 mb-3" style="width: 36px; height: 36px; color: rgb(226, 166, 58);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <h3 class="font-display text-lg font-bold text-white mb-1" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Water Resistant</h3>
+        <p class="text-onyx-400 text-xs">Up to 300 meters</p>
+       </div>
+       <div class="bg-onyx-800 rounded-lg p-6 flex flex-col items-center justify-center text-center aspect-square" style="background-color: rgb(26, 26, 26);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" class="lucide lucide-settings text-gold-400 mb-3" style="width: 36px; height: 36px; color: rgb(226, 166, 58);"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <h3 class="font-display text-lg font-bold text-white mb-1" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Swiss Movement</h3>
+        <p class="text-onyx-400 text-xs">Certified precision</p>
+       </div>
+       <div class="bg-onyx-800 rounded-lg p-6 flex flex-col items-center justify-center text-center aspect-square" style="background-color: rgb(26, 26, 26);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" class="lucide lucide-award text-gold-400 mb-3" style="width: 36px; height: 36px; color: rgb(226, 166, 58);"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+        <h3 class="font-display text-lg font-bold text-white mb-1" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Lifetime Warranty</h3>
+        <p class="text-onyx-400 text-xs">Crafted to endure</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 lg:py-28 section-reveal" style="background:linear-gradient(180deg,#0a0a0a,#0f0d0a)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-gold-400 text-sm tracking-[0.3em] uppercase mb-3" style="color: rgb(226, 166, 58);">Get In Touch</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Contact Us</h2>
+      <div class="gold-line w-24 mx-auto mt-6"></div>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12">
+      <div>
+       <form id="contact-form" onsubmit="handleContact(event)" class="space-y-6">
+        <div><label for="c-name" class="block text-xs tracking-widest uppercase text-onyx-300 mb-2">Full Name</label> <input id="c-name" type="text" required="" class="w-full bg-onyx-800 border border-onyx-600 rounded-lg px-4 py-3 text-white placeholder-onyx-500 focus:border-gold-400 focus:outline-none transition-colors" placeholder="Jagriti Kumari" style="background-color: rgb(26, 26, 26);">
+        </div>
+        <div><label for="c-email" class="block text-xs tracking-widest uppercase text-onyx-300 mb-2">Email</label> <input id="c-email" type="email" required="" class="w-full bg-onyx-800 border border-onyx-600 rounded-lg px-4 py-3 text-white placeholder-onyx-500 focus:border-gold-400 focus:outline-none transition-colors" placeholder="your@email.com" style="background-color: rgb(26, 26, 26);">
+        </div>
+        <div><label for="c-phone" class="block text-xs tracking-widest uppercase text-onyx-300 mb-2">Phone Number</label> <input id="c-phone" type="tel" class="w-full bg-onyx-800 border border-onyx-600 rounded-lg px-4 py-3 text-white placeholder-onyx-500 focus:border-gold-400 focus:outline-none transition-colors" placeholder="+91 98765 43210" style="background-color: rgb(26, 26, 26);">
+        </div>
+        <div><label for="c-msg" class="block text-xs tracking-widest uppercase text-onyx-300 mb-2">Message</label> <textarea id="c-msg" rows="4" required="" class="w-full bg-onyx-800 border border-onyx-600 rounded-lg px-4 py-3 text-white placeholder-onyx-500 focus:border-gold-400 focus:outline-none transition-colors resize-none" placeholder="Tell us how we can assist you..." style="background-color: rgb(26, 26, 26);"></textarea>
+        </div><button type="submit" class="btn-luxury w-full bg-gold-400 text-onyx-900 py-3.5 text-sm tracking-widest uppercase font-semibold hover:bg-gold-300 rounded-lg" style="background-color: rgb(226, 166, 58);">Send Message</button>
+        <div id="contact-success" class="hidden text-green-400 text-sm text-center mt-3">
+         ✓ Message sent successfully! We'll respond within 24 hours.
+        </div>
+       </form>
+      </div>
+      <div class="space-y-8">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full border border-gold-400/30 flex items-center justify-center flex-shrink-0">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin text-gold-400" style="width: 20px; height: 20px; color: rgb(226, 166, 58);"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </div>
+        <div>
+         <h3 class="font-display text-lg text-white font-semibold" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Visit Our Flagship</h3>
+         <p class="text-onyx-400 text-sm mt-1">123 Luxury Avenue, New Delhi 110001, India</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full border border-gold-400/30 flex items-center justify-center flex-shrink-0">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone text-gold-400" style="width: 20px; height: 20px; color: rgb(226, 166, 58);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </div>
+        <div>
+         <h3 class="font-display text-lg text-white font-semibold" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Call Us</h3>
+         <p class="text-onyx-400 text-sm mt-1">+91 98765 43210</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full border border-gold-400/30 flex items-center justify-center flex-shrink-0">
+         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail text-gold-400" style="width: 20px; height: 20px; color: rgb(226, 166, 58);"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </div>
+        <div>
+         <h3 class="font-display text-lg text-white font-semibold" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Email</h3>
+         <p class="text-onyx-400 text-sm mt-1">concierge@luxetimepieces.com</p>
+        </div>
+       </div><!-- Map Placeholder -->
+       <div class="bg-onyx-800 rounded-lg h-48 flex items-center justify-center border border-onyx-700 overflow-hidden relative" style="background-color: rgb(26, 26, 26);">
+        <div class="absolute inset-0" style="background:linear-gradient(135deg,#1a1a1a,#111,#1a1510)"></div>
+        <div class="relative text-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map" class="lucide lucide-map text-gold-400 mx-auto mb-2" style="width: 32px; height: 32px; color: rgb(226, 166, 58);"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>
+         <p class="text-onyx-400 text-xs tracking-wider">FLAGSHIP STORE LOCATION</p>
+         <p class="text-onyx-500 text-xs mt-1">New Delhi, India</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="border-t border-onyx-800 pt-16 pb-8" style="background:#060606">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div class="col-span-2 lg:col-span-1">
+       <h3 class="font-display text-xl font-bold mb-4" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;"><span class="gold-gradient">LUXE</span> <span class="text-white">TIMEPIECES</span></h3>
+       <p class="text-onyx-400 text-sm leading-relaxed font-elegant">Crafting moments of brilliance since 1892. Where Swiss precision meets timeless elegance.</p>
+       <div class="flex gap-3 mt-6"><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="w-9 h-9 rounded-full border border-onyx-700 flex items-center justify-center text-onyx-400 hover:border-gold-400 hover:text-gold-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" style="width:16px;height:16px" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="w-9 h-9 rounded-full border border-onyx-700 flex items-center justify-center text-onyx-400 hover:border-gold-400 hover:text-gold-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="facebook" style="width:16px;height:16px" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="w-9 h-9 rounded-full border border-onyx-700 flex items-center justify-center text-onyx-400 hover:border-gold-400 hover:text-gold-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="twitter" style="width:16px;height:16px" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a> <a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="w-9 h-9 rounded-full border border-onyx-700 flex items-center justify-center text-onyx-400 hover:border-gold-400 hover:text-gold-400 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="youtube" style="width:16px;height:16px" class="lucide lucide-youtube"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-xs tracking-widest uppercase text-gold-400 font-semibold mb-4" style="color: rgb(226, 166, 58);">Quick Links</h4>
+       <ul class="space-y-2.5">
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#home" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Home</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#collections" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Collections</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#men" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">New Arrivals</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#about" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Our Story</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#contact" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Contact</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-xs tracking-widest uppercase text-gold-400 font-semibold mb-4" style="color: rgb(226, 166, 58);">Customer Care</h4>
+       <ul class="space-y-2.5">
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Shipping &amp; Returns</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Warranty</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Size Guide</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">FAQs</a></li>
+        <li><a href="https://c4vjphqmyejwp1zx.canvacode.com/codelet/eyJhbGciOiJIUzI1NiJ9.eyJjIjoiYzR2anBocW15ZWp3cDF6eCIsImV4cCI6MTc3NDYyMjIxMn0.gUgUimkCei-kXJM8jWBUqRAGWj1EBBE8kr7R1jAD3UM/index.html#" class="text-onyx-400 text-sm hover:text-gold-300 transition-colors">Privacy Policy</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-xs tracking-widest uppercase text-gold-400 font-semibold mb-4" style="color: rgb(226, 166, 58);">Newsletter</h4>
+       <p class="text-onyx-400 text-sm mb-4">Subscribe for exclusive offers &amp; new releases.</p>
+       <form onsubmit="handleNewsletter(event)" class="flex"><input type="email" required="" placeholder="Your email" class="flex-1 bg-onyx-800 border border-onyx-600 rounded-l-lg px-3 py-2.5 text-sm text-white placeholder-onyx-500 focus:border-gold-400 focus:outline-none" style="background-color: rgb(26, 26, 26);"> <button type="submit" class="bg-gold-400 text-onyx-900 px-4 rounded-r-lg hover:bg-gold-300 transition-colors" style="background-color: rgb(226, 166, 58);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" style="width:16px;height:16px" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+       </form>
+       <div id="newsletter-success" class="hidden text-green-400 text-xs mt-2">
+        ✓ Subscribed!
+       </div>
+      </div>
+     </div>
+     <div class="gold-line mb-6"></div>
+     <p id="footer-copyright" class="text-center text-onyx-500 text-xs tracking-wider">© 2025 Luxe Timepieces. All Rights Reserved.</p>
+    </div>
+   </footer><!-- Cart Sidebar -->
+   <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 z-[70] transform translate-x-full transition-transform duration-500" style="background:rgba(15,15,15,0.98); backdrop-filter:blur(20px)">
+    <div class="flex flex-col h-full">
+     <div class="flex items-center justify-between p-6 border-b border-onyx-700">
+      <h2 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Shopping Bag</h2><button onclick="toggleCart()" class="text-onyx-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" style="width:24px;height:24px" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+     </div>
+     <div id="cart-items" class="flex-1 overflow-auto p-6 space-y-4"><p class="text-onyx-400 text-center font-elegant text-lg">Your bag is empty</p></div>
+     <div class="p-6 border-t border-onyx-700">
+      <div class="flex justify-between mb-4">
+       <span class="text-onyx-300">Total</span><span id="cart-total" class="font-display text-xl font-bold text-gold-400" style="color: rgb(226, 166, 58); font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">₹0</span>
+      </div><button onclick="showToast(&#39;Checkout is a demo feature&#39;)" class="btn-luxury w-full bg-gold-400 text-onyx-900 py-3.5 text-sm tracking-widest uppercase font-semibold hover:bg-gold-300 rounded-lg" style="background-color: rgb(226, 166, 58);">Checkout — Demo</button>
+     </div>
+    </div>
+   </div><!-- Wishlist Sidebar -->
+   <div id="wishlist-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 z-[70] transform translate-x-full transition-transform duration-500" style="background:rgba(15,15,15,0.98); backdrop-filter:blur(20px)">
+    <div class="flex flex-col h-full">
+     <div class="flex items-center justify-between p-6 border-b border-onyx-700">
+      <h2 class="font-display text-xl font-bold text-white" style="font-family: &quot;Playfair Display&quot;, &quot;Playfair Display&quot;, serif;">Wishlist</h2><button onclick="toggleWishlist()" class="text-onyx-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" style="width:24px;height:24px" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+     </div>
+     <div id="wishlist-items" class="flex-1 overflow-auto p-6 space-y-4"><p class="text-onyx-400 text-center font-elegant text-lg">Your wishlist is empty</p></div>
+    </div>
+   </div><!-- Product Detail Modal -->
+   <div id="product-modal" class="fixed inset-0 z-[80] hidden" style="display:none">
+    <div class="modal-backdrop absolute inset-0" onclick="closeProductModal()"></div>
+    <div class="relative h-full flex items-center justify-center p-4">
+     <div id="modal-content" class="bg-onyx-800 rounded-2xl max-w-3xl w-full max-h-[90%] overflow-auto relative anim-scale-in" style="background-color: rgb(26, 26, 26);"></div>
+    </div>
+   </div><!-- Toast -->
+   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-gold-400 text-onyx-900 px-6 py-3 rounded-full text-sm font-semibold tracking-wider shadow-2xl transition-all duration-500 opacity-0 translate-y-4 pointer-events-none" style="background-color: rgb(226, 166, 58);"><span id="toast-msg"></span>
+   </div>
+  </div>
+  <script>
+// Product Data
+const products = [
+  { id:1, name:'Sovereign Chronograph', price:48500, originalPrice:56000, cat:'men', strap:'Metal', dial:'Black', badge:'Bestseller', rating:4.8, reviews:124 },
+  { id:2, name:'Celestial Rose', price:32000, originalPrice:null, cat:'women', strap:'Leather', dial:'Rose Gold', badge:'New', rating:4.9, reviews:87 },
+  { id:3, name:'Apex Smartwatch Pro', price:28500, originalPrice:35000, cat:'smart', strap:'Silicone', dial:'Digital', badge:'Sale', rating:4.6, reviews:203 },
+  { id:4, name:'Regalia Tourbillon', price:185000, originalPrice:null, cat:'premium', strap:'Metal', dial:'Skeleton', badge:'Limited', rating:5.0, reviews:42 },
+  { id:5, name:'Heritage Automatic', price:62000, originalPrice:null, cat:'men', strap:'Leather', dial:'Blue', badge:'New', rating:4.7, reviews:96 },
+  { id:6, name:'Luna Diamond', price:45000, originalPrice:52000, cat:'women', strap:'Metal', dial:'White', badge:'Sale', rating:4.8, reviews:158 },
+  { id:7, name:'Titan Edge Ultra', price:22000, originalPrice:null, cat:'smart', strap:'Metal', dial:'Digital', badge:null, rating:4.5, reviews:312 },
+  { id:8, name:'Grand Complication', price:295000, originalPrice:null, cat:'premium', strap:'Leather', dial:'Gold', badge:'Exclusive', rating:5.0, reviews:18 },
+];
+
+let cart = [], wishlist = [], currentFilter = 'all';
+
+// Watch SVG generator
+function watchSVG(product, size=160) {
+  const dialColors = { 'Black':'#111','Rose Gold':'#2a1a15','Digital':'#0a1520','Skeleton':'#151515','Blue':'#0a1525','White':'#1a1a1a','Gold':'#1a1510' };
+  const accentColors = { 'Black':'#e9bb5a','Rose Gold':'#e8a0a0','Digital':'#00d4ff','Skeleton':'#c0c0c0','Blue':'#4a90d9','White':'#333','Gold':'#f2d697' };
+  const dc = dialColors[product.dial]||'#111', ac = accentColors[product.dial]||'#e9bb5a';
+  const s = size, c = s/2, r = s*0.38, ir = s*0.34;
+  if(product.cat==='smart') {
+    return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><rect x="${c-s*0.18}" y="${c-s*0.32}" width="${s*0.36}" height="${s*0.64}" rx="${s*0.08}" fill="${dc}" stroke="${ac}" stroke-width="1.5"/><rect x="${c-s*0.14}" y="${c-s*0.22}" width="${s*0.28}" height="${s*0.38}" rx="${s*0.03}" fill="#0a0a0a" stroke="${ac}" stroke-width="0.5"/><text x="${c}" y="${c-s*0.02}" text-anchor="middle" fill="${ac}" font-size="${s*0.07}" font-family="Montserrat" font-weight="600">10:45</text><text x="${c}" y="${c+s*0.08}" text-anchor="middle" fill="${ac}" font-size="${s*0.035}" font-family="Montserrat" opacity="0.6">♥ 72 BPM</text><circle cx="${c}" cy="${c+s*0.16}" r="${s*0.04}" stroke="${ac}" stroke-width="0.5" fill="none"/></svg>`;
+  }
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><rect x="${c-s*0.12}" y="${s*0.03}" width="${s*0.24}" height="${s*0.17}" rx="4" fill="#1a1510" stroke="${ac}" stroke-width="0.8"/><rect x="${c-s*0.12}" y="${s*0.8}" width="${s*0.24}" height="${s*0.17}" rx="4" fill="#1a1510" stroke="${ac}" stroke-width="0.8"/><circle cx="${c}" cy="${c}" r="${r}" stroke="${ac}" stroke-width="1.5" fill="${dc}"/><circle cx="${c}" cy="${c}" r="${ir}" stroke="${ac}" stroke-width="0.5" fill="none"/><g stroke="${ac}" stroke-width="1.5" stroke-linecap="round"><line x1="${c}" y1="${c-ir+5}" x2="${c}" y2="${c-ir+15}"/><line x1="${c}" y1="${c+ir-5}" x2="${c}" y2="${c+ir-15}"/><line x1="${c-ir+5}" y1="${c}" x2="${c-ir+15}" y2="${c}"/><line x1="${c+ir-5}" y1="${c}" x2="${c+ir-15}" y2="${c}"/></g><line x1="${c}" y1="${c}" x2="${c}" y2="${c-r*0.6}" stroke="${ac}" stroke-width="2" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+r*0.45}" y2="${c-r*0.2}" stroke="${ac}" stroke-width="1.5" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3" fill="${ac}"/><circle cx="${c}" cy="${c}" r="1.5" fill="${dc}"/><text x="${c}" y="${c+r*0.5}" text-anchor="middle" fill="${ac}" font-size="${s*0.035}" letter-spacing="2" font-family="Montserrat" opacity="0.5">LUXE</text></svg>`;
+}
+
+function renderProducts(filter='all') {
+  currentFilter = filter;
+  const grid = document.getElementById('product-grid');
+  const filtered = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = '';
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase()===filter || (filter==='all' && b.textContent.trim().toLowerCase()==='all'));
+  });
+  filtered.forEach((p,i) => {
+    const inWishlist = wishlist.includes(p.id);
+    const badgeColors = { Bestseller:'bg-gold-400 text-onyx-900', New:'bg-emerald-500 text-white', Sale:'bg-red-500 text-white', Limited:'bg-purple-500 text-white', Exclusive:'bg-onyx-900 text-gold-400 border border-gold-400' };
+    const card = document.createElement('div');
+    card.className = 'product-card bg-onyx-800 rounded-xl overflow-hidden anim-fade-up';
+    card.style.animationDelay = `${i*0.1}s`;
+    card.innerHTML = `
+      <div class="relative aspect-square bg-onyx-900 flex items-center justify-center overflow-hidden">
+        <div class="product-img">${watchSVG(p, 180)}</div>
+        ${p.badge ? `<span class="absolute top-3 left-3 ${badgeColors[p.badge]||'bg-gold-400 text-onyx-900'} text-xs px-3 py-1 rounded-full tracking-wider font-semibold">${p.badge}</span>` : ''}
+        <button onclick="event.stopPropagation();toggleWishlistItem(${p.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 flex items-center justify-center hover:bg-gold-400/20 transition-colors">
+          <i data-lucide="heart" style="width:16px;height:16px;${inWishlist?'fill:#e2a63a;color:#e2a63a':'color:#999'}"></i>
+        </button>
+        <div class="product-overlay absolute inset-0 bg-black/60 flex items-center justify-center gap-3">
+          <button onclick="event.stopPropagation();openProductModal(${p.id})" class="bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-xs tracking-wider hover:bg-white/20 transition-colors border border-white/20">Quick View</button>
+          <button onclick="event.stopPropagation();addToCart(${p.id})" class="bg-gold-400 text-onyx-900 px-4 py-2 rounded-lg text-xs tracking-wider font-semibold hover:bg-gold-300 transition-colors">Add to Bag</button>
+        </div>
+      </div>
+      <div class="p-4 cursor-pointer" onclick="openProductModal(${p.id})">
+        <p class="text-onyx-500 text-xs tracking-wider uppercase mb-1">${p.cat==='smart'?'Smartwatch':p.strap+' • '+p.dial}</p>
+        <h3 class="font-display text-base font-semibold text-white mb-2">${p.name}</h3>
+        <div class="flex items-center gap-1 mb-2">
+          ${'★'.repeat(Math.floor(p.rating))}<span class="text-gold-400 text-xs">${p.rating}</span><span class="text-onyx-500 text-xs">(${p.reviews})</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-bold text-gold-400">₹${p.price.toLocaleString()}</span>
+          ${p.originalPrice ? `<span class="text-onyx-500 text-sm line-through">₹${p.originalPrice.toLocaleString()}</span>` : ''}
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  lucide.createIcons();
+}
+
+function openProductModal(id) {
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const modal = document.getElementById('product-modal');
+  const content = document.getElementById('modal-content');
+  const inWishlist = wishlist.includes(p.id);
+  content.innerHTML = `
+    <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 text-onyx-400 hover:text-white"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    <div class="grid md:grid-cols-2">
+      <div class="bg-onyx-900 flex items-center justify-center p-8 aspect-square">${watchSVG(p, 260)}</div>
+      <div class="p-6 lg:p-8">
+        <p class="text-gold-400 text-xs tracking-[0.3em] uppercase mb-2">${p.cat.toUpperCase()} COLLECTION</p>
+        <h2 class="font-display text-2xl lg:text-3xl font-bold text-white mb-3">${p.name}</h2>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-gold-400">${'★'.repeat(Math.floor(p.rating))}</span>
+          <span class="text-sm text-onyx-300">${p.rating} (${p.reviews} reviews)</span>
+        </div>
+        <div class="flex items-baseline gap-3 mb-6">
+          <span class="font-display text-3xl font-bold text-gold-400">₹${p.price.toLocaleString()}</span>
+          ${p.originalPrice?`<span class="text-onyx-500 text-lg line-through">₹${p.originalPrice.toLocaleString()}</span><span class="text-green-400 text-sm font-semibold">${Math.round((1-p.price/p.originalPrice)*100)}% OFF</span>`:''}
+        </div>
+        <div class="space-y-3 mb-6 text-sm">
+          <div class="flex justify-between border-b border-onyx-700 pb-2"><span class="text-onyx-400">Movement</span><span class="text-white">${p.cat==='smart'?'Digital':'Swiss Automatic'}</span></div>
+          <div class="flex justify-between border-b border-onyx-700 pb-2"><span class="text-onyx-400">Strap</span><span class="text-white">${p.strap}</span></div>
+          <div class="flex justify-between border-b border-onyx-700 pb-2"><span class="text-onyx-400">Dial</span><span class="text-white">${p.dial}</span></div>
+          <div class="flex justify-between border-b border-onyx-700 pb-2"><span class="text-onyx-400">Water Resistance</span><span class="text-white">${p.cat==='smart'?'IP68':'100m'}</span></div>
+          <div class="flex justify-between"><span class="text-onyx-400">Warranty</span><span class="text-white">2 Years International</span></div>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="addToCart(${p.id});closeProductModal()" class="btn-luxury flex-1 bg-gold-400 text-onyx-900 py-3 text-sm tracking-widest uppercase font-semibold hover:bg-gold-300 rounded-lg">Add to Bag</button>
+          <button onclick="toggleWishlistItem(${p.id})" class="w-12 h-12 border ${inWishlist?'border-gold-400 bg-gold-400/10':'border-onyx-600'} rounded-lg flex items-center justify-center hover:border-gold-400 transition-colors">
+            <i data-lucide="heart" style="width:20px;height:20px;${inWishlist?'fill:#e2a63a;color:#e2a63a':'color:#999'}"></i>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  modal.style.display = 'flex';
+  modal.classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function closeProductModal() {
+  const modal = document.getElementById('product-modal');
+  modal.style.display = 'none';
+  modal.classList.add('hidden');
+}
+
+function addToCart(id) {
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({id, qty:1});
+  updateCartUI();
+  showToast('Added to bag ✓');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const countEl = document.getElementById('cart-count');
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  countEl.textContent = total;
+  countEl.classList.toggle('hidden', total===0);
+  const itemsEl = document.getElementById('cart-items');
+  if(cart.length===0) { itemsEl.innerHTML='<p class="text-onyx-400 text-center font-elegant text-lg">Your bag is empty</p>'; }
+  else {
+    itemsEl.innerHTML = cart.map(c => {
+      const p = products.find(x=>x.id===c.id);
+      return `<div class="flex gap-4 bg-onyx-700/50 rounded-lg p-3">
+        <div class="w-16 h-16 bg-onyx-900 rounded flex items-center justify-center flex-shrink-0">${watchSVG(p,60)}</div>
+        <div class="flex-1 min-w-0">
+          <h4 class="text-white text-sm font-semibold truncate">${p.name}</h4>
+          <p class="text-gold-400 text-sm font-display font-bold mt-1">₹${(p.price*c.qty).toLocaleString()}</p>
+          <div class="flex items-center gap-2 mt-1">
+            <button onclick="updateQty(${p.id},-1)" class="w-6 h-6 bg-onyx-600 rounded text-white text-xs flex items-center justify-center hover:bg-onyx-500">−</button>
+            <span class="text-white text-xs">${c.qty}</span>
+            <button onclick="updateQty(${p.id},1)" class="w-6 h-6 bg-onyx-600 rounded text-white text-xs flex items-center justify-center hover:bg-onyx-500">+</button>
+          </div>
+        </div>
+        <button onclick="removeFromCart(${p.id})" class="text-onyx-500 hover:text-red-400 self-start"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>`;
+    }).join('');
+    lucide.createIcons();
+  }
+  const totalPrice = cart.reduce((s,c)=>{ const p=products.find(x=>x.id===c.id); return s+p.price*c.qty; },0);
+  document.getElementById('cart-total').textContent = '₹'+totalPrice.toLocaleString();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+
+function toggleWishlistItem(id) {
+  const idx = wishlist.indexOf(id);
+  if(idx>-1) wishlist.splice(idx,1);
+  else wishlist.push(id);
+  updateWishlistUI();
+  renderProducts(currentFilter);
+  showToast(idx>-1?'Removed from wishlist':'Added to wishlist ♥');
+}
+
+function updateWishlistUI() {
+  const countEl = document.getElementById('wishlist-count');
+  countEl.textContent = wishlist.length;
+  countEl.classList.toggle('hidden', wishlist.length===0);
+  const itemsEl = document.getElementById('wishlist-items');
+  if(wishlist.length===0) { itemsEl.innerHTML='<p class="text-onyx-400 text-center font-elegant text-lg">Your wishlist is empty</p>'; }
+  else {
+    itemsEl.innerHTML = wishlist.map(id => {
+      const p = products.find(x=>x.id===id);
+      return `<div class="flex gap-4 bg-onyx-700/50 rounded-lg p-3">
+        <div class="w-16 h-16 bg-onyx-900 rounded flex items-center justify-center flex-shrink-0">${watchSVG(p,60)}</div>
+        <div class="flex-1 min-w-0">
+          <h4 class="text-white text-sm font-semibold truncate">${p.name}</h4>
+          <p class="text-gold-400 text-sm font-display font-bold mt-1">₹${p.price.toLocaleString()}</p>
+        </div>
+        <button onclick="addToCart(${p.id})" class="text-gold-400 self-center hover:text-gold-300"><i data-lucide="shopping-bag" style="width:18px;height:18px"></i></button>
+        <button onclick="toggleWishlistItem(${p.id})" class="text-onyx-500 hover:text-red-400 self-center"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>`;
+    }).join('');
+    lucide.createIcons();
+  }
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cart-sidebar');
+  sidebar.classList.toggle('translate-x-full');
+  document.getElementById('wishlist-sidebar').classList.add('translate-x-full');
+}
+function toggleWishlist() {
+  const sidebar = document.getElementById('wishlist-sidebar');
+  sidebar.classList.toggle('translate-x-full');
+  document.getElementById('cart-sidebar').classList.add('translate-x-full');
+}
+function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+function toggleSearch() {
+  const overlay = document.getElementById('search-overlay');
+  const isHidden = overlay.style.display==='none';
+  overlay.style.display = isHidden?'flex':'none';
+  if(isHidden) document.getElementById('search-input').focus();
+}
+
+// Search
+document.getElementById('search-input')?.addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase();
+  const results = document.getElementById('search-results');
+  if(q.length<2) { results.innerHTML=''; return; }
+  const matches = products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.includes(q)||p.dial.toLowerCase().includes(q));
+  results.innerHTML = matches.length?matches.map(p=>`<div class="flex items-center gap-4 p-3 bg-onyx-800/50 rounded-lg cursor-pointer hover:bg-onyx-700/50 transition-colors" onclick="toggleSearch();openProductModal(${p.id})"><div class="w-12 h-12 bg-onyx-900 rounded flex items-center justify-center">${watchSVG(p,40)}</div><div><h4 class="text-white text-sm font-semibold">${p.name}</h4><p class="text-gold-400 text-xs">₹${p.price.toLocaleString()}</p></div></div>`).join(''):'<p class="text-onyx-400 text-center">No results found</p>';
+});
+
+function handleContact(e) {
+  e.preventDefault();
+  document.getElementById('contact-success').classList.remove('hidden');
+  e.target.reset();
+  setTimeout(()=>document.getElementById('contact-success').classList.add('hidden'),4000);
+}
+function handleNewsletter(e) {
+  e.preventDefault();
+  document.getElementById('newsletter-success').classList.remove('hidden');
+  e.target.reset();
+  setTimeout(()=>document.getElementById('newsletter-success').classList.add('hidden'),3000);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.remove('opacity-0','translate-y-4');
+  toast.classList.add('opacity-100','translate-y-0');
+  setTimeout(()=>{ toast.classList.add('opacity-0','translate-y-4'); toast.classList.remove('opacity-100','translate-y-0'); },2500);
+}
+
+// Countdown timer
+function updateCountdown() {
+  const end = new Date(); end.setDate(end.getDate()+7); end.setHours(23,59,59);
+  function tick() {
+    const now = new Date(), diff = end-now;
+    if(diff<=0) return;
+    const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+    document.querySelector('#countdown-days span').textContent=String(d).padStart(2,'0');
+    document.querySelector('#countdown-hrs span').textContent=String(h).padStart(2,'0');
+    document.querySelector('#countdown-mins span').textContent=String(m).padStart(2,'0');
+    document.querySelector('#countdown-secs span').textContent=String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+}
+
+// Section reveal on scroll
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.section-reveal').forEach(el=>observer.observe(el));
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Elements SDK
+const defaultConfig = {
+  brand_name:'LUXE TIMEPIECES',
+  hero_tagline:'Timeless Elegance',
+  hero_subtitle:'Where Precision Meets Artistry',
+  about_heading:'The Art of Watchmaking',
+  contact_name:'Jagriti Kumari',
+  footer_text:'© 2025 Luxe Timepieces. All Rights Reserved.',
+  background_color:'#0a0a0a',
+  surface_color:'#1a1a1a',
+  text_color:'#f5f5f5',
+  primary_action_color:'#e2a63a',
+  secondary_action_color:'#c8922e',
+  font_family:'Playfair Display',
+  font_size:16
+};
+
+function applyConfig(config) {
+  const c = {...defaultConfig,...config};
+  // Text
+  const heroTagline = document.getElementById('hero-tagline');
+  if(heroTagline) {
+    const words = (c.hero_tagline||defaultConfig.hero_tagline).split(' ');
+    heroTagline.innerHTML = `<span class="shimmer-text">${words[0]||''}</span><br><span class="text-white">${words.slice(1).join(' ')}</span>`;
+  }
+  const heroSub = document.getElementById('hero-subtitle');
+  if(heroSub) heroSub.textContent = c.hero_subtitle||defaultConfig.hero_subtitle;
+  const aboutH = document.getElementById('about-heading');
+  if(aboutH) aboutH.innerHTML = (c.about_heading||defaultConfig.about_heading).replace(/\n/g,'<br>');
+  const footerC = document.getElementById('footer-copyright');
+  if(footerC) footerC.textContent = c.footer_text||defaultConfig.footer_text;
+
+  // Colors
+  const bg = c.background_color||defaultConfig.background_color;
+  const surface = c.surface_color||defaultConfig.surface_color;
+  const text = c.text_color||defaultConfig.text_color;
+  const primary = c.primary_action_color||defaultConfig.primary_action_color;
+  const secondary = c.secondary_action_color||defaultConfig.secondary_action_color;
+
+  document.body.style.background = bg;
+  document.body.style.color = text;
+  document.querySelectorAll('.bg-onyx-800').forEach(el=>el.style.backgroundColor=surface);
+  document.querySelectorAll('.text-gold-400, .text-gold-300').forEach(el=>el.style.color=primary);
+  document.querySelectorAll('.bg-gold-400').forEach(el=>{el.style.backgroundColor=primary});
+  document.querySelectorAll('.border-gold-400').forEach(el=>el.style.borderColor=primary);
+
+  // Font
+  const ff = c.font_family||defaultConfig.font_family;
+  document.querySelectorAll('.font-display').forEach(el=>el.style.fontFamily=`${ff}, Playfair Display, serif`);
+
+  // Font size
+  const fs = c.font_size||defaultConfig.font_size;
+  document.querySelectorAll('p, span, a, li').forEach(el=>{
+    if(!el.closest('h1,h2,h3')) el.style.fontSize && (el.style.fontSize='');
+  });
+}
+
+if(window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async(config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
+        { get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
+        { get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
+        { get:()=>config.primary_action_color||defaultConfig.primary_action_color, set:(v)=>{config.primary_action_color=v;window.elementSdk.setConfig({primary_action_color:v})} },
+        { get:()=>config.secondary_action_color||defaultConfig.secondary_action_color, set:(v)=>{config.secondary_action_color=v;window.elementSdk.setConfig({secondary_action_color:v})} },
+      ],
+      borderables: [],
+      fontEditable: { get:()=>config.font_family||defaultConfig.font_family, set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
+      fontSizeable: { get:()=>config.font_size||defaultConfig.font_size, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} },
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['brand_name', config.brand_name||defaultConfig.brand_name],
+      ['hero_tagline', config.hero_tagline||defaultConfig.hero_tagline],
+      ['hero_subtitle', config.hero_subtitle||defaultConfig.hero_subtitle],
+      ['about_heading', config.about_heading||defaultConfig.about_heading],
+      ['contact_name', config.contact_name||defaultConfig.contact_name],
+      ['footer_text', config.footer_text||defaultConfig.footer_text],
+    ])
+  });
+}
+
+// Init
+renderProducts('all');
+updateCartUI();
+updateWishlistUI();
+updateCountdown();
+initScrollReveal();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e26e3e6e424a7f1',t:'MTc3NDUzNTgxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="./saved_resource.html"></iframe>
+</body></html>
